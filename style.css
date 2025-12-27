@@ -1,0 +1,288 @@
+:root {
+    --primary: #6366f1; --success: #10b981; --danger: #f43f5e;
+    --sidebar: #0f172a; --bg: #f8fafc; --glass: rgba(255, 255, 255, 0.9);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+body { background: var(--bg); color: #1e293b; overflow-x: hidden; }
+
+/* Section Logic */
+.page-section { display: none; animation: fadeIn 0.4s ease-out; }
+.page-section.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Sidebar & Layout */
+.app-container { display: flex; }
+.sidebar { width: 260px; background: var(--sidebar); color: white; padding: 30px 20px; position: fixed; height: 100vh; z-index: 100; }
+.main-content { margin-left: 260px; padding: 40px; width: calc(100% - 260px); }
+
+.brand { display: flex; align-items: center; gap: 15px; font-size: 20px; font-weight: 700; color: var(--primary); }
+.logo-icon { background: var(--primary); color: white; padding: 8px; border-radius: 10px; }
+
+.nav-menu { list-style: none; margin-top: 40px; }
+.nav-menu li { padding: 15px; margin-bottom: 8px; border-radius: 12px; cursor: pointer; display: flex; align-items: center; gap: 15px; color: #94a3b8; transition: 0.3s; }
+.nav-menu li.active, .nav-menu li:hover { background: rgba(99, 102, 241, 0.1); color: var(--primary); }
+
+/* Dashboard Glass UI */
+.glass-container { background: var(--glass); backdrop-filter: blur(10px); border-radius: 24px; padding: 35px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border: 1px solid white; margin-bottom: 30px; }
+.hero-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 30px; }
+.glass-card { padding: 30px; border-radius: 24px; color: white; position: relative; overflow: hidden; box-shadow: 0 15px 25px -5px rgba(0,0,0,0.1); }
+.income-gradient { background: linear-gradient(135deg, #6366f1, #818cf8); }
+.expense-gradient { background: linear-gradient(135deg, #f43f5e, #fb7185); }
+.balance-gradient { background: linear-gradient(135deg, #0ea5e9, #38bdf8); }
+.icon-bg { position: absolute; right: 10px; bottom: 10px; font-size: 60px; opacity: 0.2; }
+
+/* Chart Box */
+.chart-box { padding: 30px; border-radius: 24px; background: white; width: 100%; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+
+/* Forms */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.input-wrapper label { display: block; margin-bottom: 8px; font-weight: 600; color: #475569; font-size: 14px; }
+.input-wrapper input, select { width: 100%; padding: 12px; border: 2px solid #f1f5f9; border-radius: 12px; transition: 0.3s; outline: none; }
+.input-wrapper input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(99,102,241,0.1); }
+.full-width { grid-column: span 2; }
+
+.premium-btn { width: 100%; padding: 16px; border: none; border-radius: 12px; background: var(--primary); color: white; font-weight: 700; cursor: pointer; transition: 0.3s; margin-top: 20px; }
+.premium-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(99,102,241,0.2); }
+.expense-btn { background: var(--danger); }
+.download-btn { width: auto; background: #1e293b; margin: 0; }
+
+/* Table */
+.modern-table { width: 100%; border-collapse: separate; border-spacing: 0 10px; }
+.modern-table th { padding: 15px; color: #64748b; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; }
+.modern-table tr { background: white; transition: 0.3s; border-radius: 12px; }
+.modern-table td { padding: 15px; border-top: 1px solid #f1f5f9; border-bottom: 1px solid #f1f5f9; }
+.badge { padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; }
+.badge-income { background: #dcfce7; color: #15803d; }
+.badge-expense { background: #fee2e2; color: #b91c1c; }
+
+/* Loader */
+.loader-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255,255,255,0.8); z-index: 9999; display: flex; justify-content: center; align-items: center; }
+.spinner { width: 50px; height: 50px; border: 5px solid #f3f3f3; border-top: 5px solid var(--primary); border-radius: 50%; animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 900px) {
+    .sidebar { width: 80px; } .sidebar span, .brand span { display: none; }
+    .main-content { margin-left: 80px; width: calc(100% - 80px); }
+    .hero-cards, .form-grid { grid-template-columns: 1fr; } .full-width { grid-column: span 1; }
+}
+
+/* --- UNIVERSAL DEVICE FIX --- */
+
+/* 1. Desktop Layout (Laptop) */
+@media (min-width: 1025px) {
+    .main-content {
+        margin-left: 260px; /* Sidebar ke liye space */
+        width: calc(100% - 260px);
+        padding: 40px;
+    }
+}
+
+/* 2. Mobile Layout (Apple, Oppo, Vivo, Samsung) */
+@media (max-width: 768px) {
+    /* Sidebar ko hide karein taaki content ko jagah mile */
+    .sidebar {
+        display: none !important;
+    }
+
+    /* Content ko poori screen par failayein */
+    .main-content {
+        margin-left: 0 !important;
+        width: 100% !important;
+        padding: 20px 15px 100px 15px !important; /* Niche 100px gap Bottom Nav ke liye */
+    }
+
+    /* Cards ko ek ke niche ek stack karein */
+    .hero-cards {
+        grid-template-columns: 1fr !important;
+        gap: 15px !important;
+    }
+
+    /* Form Fields ko responsive banayein */
+    .form-grid {
+        grid-template-columns: 1fr !important;
+        gap: 15px !important;
+    }
+
+    .full-width {
+        grid-column: span 1 !important;
+    }
+
+    /* Containers ki padding kam karein chhote phone ke liye */
+    .glass-container, .chart-box {
+        padding: 20px 15px !important;
+        border-radius: 15px !important;
+    }
+
+    /* Table Scroll Fix (Taaki screen se bahar na jaye) */
+    .table-responsive-wrapper {
+        overflow-x: auto;
+        display: block;
+        width: 100%;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* Bottom Navigation Bar ko dikhayein */
+    .mobile-nav {
+        display: flex !important;
+    }
+}
+
+/* Menu Toggle Button Style */
+.menu-toggle {
+    display: none; /* Desktop par chupa do */
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: var(--sidebar);
+    cursor: pointer;
+    margin-right: 15px;
+}
+
+/* Mobile Responsiveness Fix */
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: block; /* Mobile par 3-line button dikhao */
+    }
+
+    .sidebar {
+        position: fixed;
+        left: -260px; /* Shuruat mein sidebar screen ke bahar rahega */
+        top: 0;
+        height: 100vh;
+        z-index: 10000;
+        transition: 0.3s ease;
+    }
+
+    /* Jab menu open ho toh sidebar screen par aa jaye */
+    .sidebar.open {
+        left: 0;
+        box-shadow: 10px 0 30px rgba(0,0,0,0.2);
+    }
+
+    .main-content {
+        margin-left: 0 !important;
+        width: 100% !important;
+    }
+}
+/* Header Left Alignment */
+.header-left {
+    display: flex;
+    align-items: center;
+}
+
+/* 3-Line Menu Button Style */
+.menu-toggle {
+    display: none; /* Laptop par hide rahega */
+    background: none;
+    border: none;
+    font-size: 22px;
+    color: var(--sidebar);
+    cursor: pointer;
+    margin-right: 15px;
+}
+
+/* Mobile par 3-line button dikhane ke liye */
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: block !important;
+    }
+    .sidebar {
+        .sidebar {
+        left: -260px !important; /* Shuruat mein hidden */
+        transition: all 0.3s ease-in-out;
+        display: block !important; /* display: none hatana zaroori hai */
+    }
+    }
+    .sidebar.open {
+        left: 0 !important; /* Click pe bahar aayega */
+      box-shadow: 10px 0 30px rgba(0,0,0,0.3);
+
+    }
+    .main-content {
+        margin-left: 0 !important;
+        width: 100% !important;
+    }
+}
+@media (max-width: 768px) {
+    /* 1. Sidebar ko screen par laao */
+    .sidebar {
+        left: -260px !important; 
+        width: 260px !important;
+        background: #0f172a !important; /* Sidebar dark hona chahiye */
+        z-index: 10000 !important;
+        display: block !important;
+        transition: 0.3s ease-in-out;
+    }
+
+    /* 2. Sidebar jab open ho */
+    .sidebar.open {
+        left: 0 !important;
+    }
+
+    /* 3. Sabse important: Content (text) ko show karo */
+    .sidebar span, 
+    .sidebar .brand span, 
+    .nav-menu li span {
+        display: inline-block !important; /* Jo chupa tha use dikhao */
+        color: white !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+    }
+
+    /* 4. Nav menu ke icons aur text ki spacing */
+    .nav-menu li {
+        display: flex !important;
+        align-items: center !important;
+        gap: 15px !important;
+        padding: 15px !important;
+    }
+}
+:root {
+    --primary: #6366f1; --success: #10b981; --danger: #f43f5e;
+    --sidebar: #0f172a; --bg: #f8fafc; --glass: rgba(255, 255, 255, 0.9);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+body { background: var(--bg); color: #1e293b; overflow-x: hidden; }
+
+/* Sidebar Desktop */
+.sidebar { 
+    width: 260px; background: var(--sidebar); color: white; padding: 30px 20px; 
+    position: fixed; height: 100vh; z-index: 1000; left: 0; transition: 0.3s ease; 
+}
+.main-content { margin-left: 260px; padding: 40px; width: calc(100% - 260px); transition: 0.3s ease; }
+
+/* Menu Toggle Button (Header) */
+.header-left { display: flex; align-items: center; }
+.menu-toggle {
+    display: none; background: none; border: none; font-size: 24px;
+    color: var(--sidebar); cursor: pointer; margin-right: 15px;
+}
+
+/* Sidebar Overlay (Hidden by default) */
+.sidebar-overlay {
+    display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.4); z-index: 900; backdrop-filter: blur(2px);
+}
+
+/* Page Stucture */
+.page-section { display: none; animation: fadeIn 0.4s ease-out; }
+.page-section.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Mobile View Adjustments (Apple, Oppo, Vivo) */
+@media (max-width: 768px) {
+    .menu-toggle { display: block; }
+    .sidebar { left: -260px; } /* Screen ke bahar */
+    .sidebar.open { left: 0; }  /* Slide in */
+    .sidebar.open + .sidebar-overlay { display: block; } /* Show overlay when open */
+    .main-content { margin-left: 0 !important; width: 100% !important; padding: 20px 15px; }
+    .hero-cards, .form-grid { grid-template-columns: 1fr; }
+}
+
+/* UI Components (Cards, Buttons, Tables) from your original code... */
+.glass-card { padding: 30px; border-radius: 24px; color: white; position: relative; overflow: hidden; box-shadow: 0 15px 25px -5px rgba(0,0,0,0.1); }
+.income-gradient { background: linear-gradient(135deg, #6366f1, #818cf8); }
+.expense-gradient { background: linear-gradient(135deg, #f43f5e, #fb7185); }
+.balance-gradient { background: linear-gradient(135deg, #0ea5e9, #38bdf8); }
+.icon-bg { position: absolute; right: 10px; bottom: 10px; font-size: 60px; opacity: 0.2; }

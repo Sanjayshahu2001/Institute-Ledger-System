@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinanceFlow Pro | Institute Management</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <div id="loader" class="loader-overlay" style="display:none;">
+        <div class="spinner"></div>
+    </div>
+<div id="sidebarOverlay" class="sidebar-overlay" onclick="toggleSidebar()"></div>
+    <div class="app-container">
+        <nav class="sidebar">
+            <div class="brand">
+                <div class="logo-icon"><i class="fas fa-bolt"></i></div>
+                <span>FinanceFlow</span>
+            </div>
+            <ul class="nav-menu">
+
+                <ul class="nav-menu">
+    
+                <li onclick="showSection('dashboard')" id="nav-dashboard" class="active"><i class="fas fa-th-large"></i>
+                    <span>Dashboard</span>
+                </li>
+                <li onclick="showSection('income')" id="nav-income"><i class="fas fa-hand-holding-dollar"></i>
+                    <span>Income</span>
+                </li>
+                <li onclick="showSection('expense')" id="nav-expense"><i class="fas fa-file-invoice-dollar"></i>
+                    <span>Expenses</span>
+                </li>
+                <li onclick="showSection('reports')" id="nav-reports"><i class="fas fa-chart-line"></i>
+                    <span>Reports</span>
+                </li>
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="header-left" style="display: flex; align-items: center;">
+                    <button class="menu-toggle" onclick="toggleSidebar()"
+                        style="background:none; border:none; font-size:24px; cursor:pointer; margin-right:15px; display:none;">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h2 id="pageTitle">Dashboard Overview</h2>
+                </div>
+                <div class="filter-group">
+                    <input type="month" id="monthFilter" class="modern-month">
+                </div>
+            </header>
+
+            <section id="dashboard" class="page-section active">
+                <div class="hero-cards">
+                    <div class="glass-card income-gradient">
+                        <p>Total Income</p>
+                        <h2 id="totalIncomeDisplay">₹0</h2>
+                        <i class="fas fa-arrow-up-right-dots icon-bg"></i>
+                    </div>
+                    <div class="glass-card expense-gradient">
+                        <p>Total Expenses</p>
+                        <h2 id="totalExpenseDisplay">₹0</h2>
+                        <i class="fas fa-arrow-down-right-dots icon-bg"></i>
+                    </div>
+                    <div class="glass-card balance-gradient">
+                        <p>Net Balance</p>
+                        <h2 id="netBalanceDisplay">₹0</h2>
+                        <i class="fas fa-scale-balanced icon-bg"></i>
+                    </div>
+                </div>
+
+                <div class="chart-box glass">
+                    <div class="chart-header">
+                        <h3><i class="fas fa-chart-area"></i> Cashflow Trend Analysis</h3>
+                    </div>
+                    <div style="height: 350px; width: 100%; margin-top: 20px;">
+                        <canvas id="mainChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <section id="income" class="page-section">
+                <div class="glass-container">
+                    <div class="title-wrapper"><i class="fas fa-plus-circle header-icon"></i>
+                        <h2>Add Student Income</h2>
+                    </div>
+                    <form id="incomeForm" class="advanced-form">
+                        <div class="form-grid">
+                            <div class="input-wrapper"><label>Date</label><input type="date" id="iDate" required></div>
+                            <div class="input-wrapper"><label>Student Name</label><input type="text" id="iName"
+                                    placeholder="Name" required></div>
+                            <div class="input-wrapper"><label>Course</label><input type="text" id="iCourse"
+                                    placeholder="Course" required></div>
+                            <div class="input-wrapper"><label>Amount</label><input type="number" id="iAmount" required>
+                            </div>
+                            <div class="input-wrapper"><label>Mode</label><select id="iMode">
+                                    <option>UPI</option>
+                                    <option>Cash</option>
+                                    <option>Bank</option>
+                                </select></div>
+                            <div class="input-wrapper"><label>Staff Name</label><input type="text" id="iStaff" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="premium-btn">Save Entry</button>
+                    </form>
+                </div>
+            </section>
+
+            <section id="expense" class="page-section">
+                <div class="glass-container expense-border">
+                    <div class="title-wrapper"><i class="fas fa-minus-circle header-icon expense-icon"></i>
+                        <h2>Add Expense</h2>
+                    </div>
+                    <form id="expenseForm" class="advanced-form">
+                        <div class="form-grid">
+                            <div class="input-wrapper"><label>Date</label><input type="date" id="eDate" required></div>
+                            <div class="input-wrapper"><label>Category</label><select id="eCategory">
+                                    <option>Rent</option>
+                                    <option>Salary</option>
+                                    <option>Marketing</option>
+                                    <option>Misc</option>
+                                </select></div>
+                            <div class="input-wrapper full-width"><label>Description</label><input type="text"
+                                    id="eDesc" placeholder="Expense detail" required></div>
+                            <div class="input-wrapper"><label>Amount</label><input type="number" id="eAmount" required>
+                            </div>
+                            <div class="input-wrapper"><label>Paid To</label><input type="text" id="ePaidTo" required>
+                            </div>
+                            <div class="input-wrapper"><label>Mode</label><select id="eMode">
+                                    <option>UPI</option>
+                                    <option>Cash</option>
+                                    <option>Bank</option>
+                                </select></div>
+                        </div>
+                        <button type="submit" class="premium-btn expense-btn">Confirm Expense</button>
+                    </form>
+                </div>
+            </section>
+
+            <section id="reports" class="page-section">
+                <div class="glass-container full-width-report">
+                    <div class="header-main">
+                        <h2>Detailed Audit Log</h2>
+                        <button onclick="downloadCSV()" class="premium-btn download-btn"><i class="fas fa-download"></i>
+                            Export CSV</button>
+                    </div>
+                    <div class="table-responsive-wrapper">
+                        <table class="modern-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Description</th>
+                                    <th>Category</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Mode</th>
+                                </tr>
+                            </thead>
+                            <tbody id="reportTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/script.js"></script>
+</body>
+
+</html>
